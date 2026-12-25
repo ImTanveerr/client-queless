@@ -1,0 +1,58 @@
+import {
+    Activity,
+    Calendar,
+    CalendarClock,
+    CalendarDays,
+    ClipboardList,
+    Clock,
+    CreditCard,
+    FileText,
+    FlaskConical,
+    HelpCircle,
+    Home,
+    Hospital,
+    LayoutDashboard,
+    ListOrdered,
+    MessageSquare,
+    Settings,
+    Shield,
+    ShieldCheck,
+    Star,
+    Stethoscope,
+    User,
+    UserRound,
+    Users,
+    Wallet,
+    type LucideIcon,
+} from "lucide-react";
+
+// Explicit registry instead of `import * as Icons from "lucide-react"`: the namespace import
+// pulled all ~1,500 icons into every page bundle (and slowed every dev compile).
+// Add an entry here when a nav item or StatsCard uses a new icon name.
+const ICONS: Record<string, LucideIcon> = {
+    Activity,
+    Calendar,
+    CalendarClock,
+    CalendarDays,
+    ClipboardList,
+    Clock,
+    CreditCard,
+    FileText,
+    FlaskConical,
+    Home,
+    Hospital,
+    LayoutDashboard,
+    ListOrdered,
+    MessageSquare,
+    Settings,
+    Shield,
+    ShieldCheck,
+    Star,
+    Stethoscope,
+    User,
+    UserRound,
+    Users,
+    Wallet,
+};
+
+export const getIconComponent = (iconName: string): LucideIcon => ICONS[iconName] ?? HelpCircle;
