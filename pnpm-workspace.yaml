@@ -1,0 +1,9 @@
+allowBuilds:
+  msw: true
+  sharp: true
+  unrs-resolver: true
+
+# Node 26 warns (DEP0169) whenever anything calls the legacy url.parse(). Our code doesn't; Next.js
+# and axios's redirect helper still do internally, so the warning is noise we can't fix here.
+# Hide only that one warning for every pnpm script (dev, build, start). Needs Node 20.11+.
+nodeOptions: "--disable-warning=DEP0169"
